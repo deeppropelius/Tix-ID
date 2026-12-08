@@ -30,7 +30,7 @@ const Header = () => {
           <button aria-label="Notifications" className="hover:text-black transition-colors">
             <Bell className="w-[clamp(1.1rem,1.5vw,1.4rem)] h-auto" />
           </button>
-          <Link href="/profile" aria-label="User Profile" className="hover:text-black transition-colors">
+          <Link href="/signin" aria-label="User Profile" className="hover:text-black transition-colors">
             <CircleUserRound className="w-[clamp(1.25rem,1.7vw,1.6rem)] h-auto" />
           </Link>
         </div>
