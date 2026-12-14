@@ -6,6 +6,7 @@ import { useRouter } from 'next/navigation';
 import { Eye, EyeOff } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { createClient } from '@/utils/supabase/client';
+import { toast } from '@/components/ui/toast';
 import FloatLabelInput from '@/components/ui/floatlabelinput';
 const Signup = () => {
   const router = useRouter();
@@ -44,7 +45,7 @@ const Signup = () => {
       email: email.trim(),
       password,
       options: {
-        emailRedirectTo: `${window.location.origin}/auth/callback`,
+        emailRedirectTo: `${window.location.origin}/auth/ callback`,
         data: {
           first_name: firstName.trim(),
           last_name: lastName.trim(),
@@ -60,11 +61,21 @@ const Signup = () => {
     }
 
     if (data.session) {
-      router.push('/');
-      router.refresh();
-      return;
-    }
+  toast.add({
+    title: 'Account created',
+    description: 'Welcome to TIX ID!',
+    type: 'success',
+  });
+  router.push('/');
+  router.refresh();
+  return;
+}
 
+toast.add({
+  title: 'Check your email',
+  description: 'Confirm your account before signing in.',
+  type: 'info',
+});
     setMessage('Check your email to confirm your account before signing in.');
   };
 
@@ -79,7 +90,7 @@ const Signup = () => {
         <form onSubmit={handleSubmit} className="flex flex-col gap-6">
           {/* Name */}
           <div className="flex flex-wrap gap-4 w-full justify-around animate-in fade-in slide-in-from-bottom-2 duration-300 delay-75 fill-mode-both" >
-             <FloatLabelInput
+       <FloatLabelInput
         label="First Name"
         type="text"
         value={firstName}

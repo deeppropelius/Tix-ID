@@ -20,7 +20,7 @@ export const updateSession = async (request: NextRequest) => {
         setAll(cookiesToSet) {
           cookiesToSet.forEach(({ name, value }) =>
             request.cookies.set(name, value),
-          );
+            );
           supabaseResponse = NextResponse.next({
             request,
           });

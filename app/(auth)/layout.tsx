@@ -1,9 +1,9 @@
-import AuthShell from '@/components/auth/auth-shell';
+import AuthWrapper from '@/components/auth/authwrapper';
 
 export default function AuthLayout({
 	children,
 }: {
 	children: React.ReactNode;
 }) {
-	return <AuthShell>{children}</AuthShell>;
+	return <AuthWrapper>{children}</AuthWrapper>;
 }

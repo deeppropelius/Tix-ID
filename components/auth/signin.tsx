@@ -5,8 +5,8 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { Eye, EyeOff } from 'lucide-react';
 import { cn } from '@/lib/utils';
-import { createClient } from '@/utils/supabase/client';
-
+import { createClient } from '@/utils/supabase/client';0
+import { toast } from '@/components/ui/toast';
 const Signin = () => {
 	const router = useRouter();
 	const [email, setEmail] = useState('');
@@ -72,8 +72,13 @@ const Signin = () => {
 		}
 
 		setLoading(false);
-		router.push('/');
-		router.refresh();
+		toast.add({
+  title: 'Welcome back!',
+  description: 'You have signed in successfully.',
+  type: 'success',
+});
+router.push('/');
+router.refresh();
 	};
 
 	const hasError = Boolean(error);
