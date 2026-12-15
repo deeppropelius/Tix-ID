@@ -16,7 +16,7 @@ const Carouselwrapper = () => {
           <CarouselItem className="basis-full pl-4 sm:pl-8 md:basis-1/2">
             <Cardwrapper
               title="Ghostbusters: Afterlife"
-              imageUrl="/images/signin/bg_signin.png"
+              imageUrl="https://gcaxbyxbbwdfxqajelob.supabase.co/storage/v1/object/public/images/sipderman.png"
               cinemas={['XXI', 'CGV', 'Cinépolis']}
             />
           </CarouselItem>
