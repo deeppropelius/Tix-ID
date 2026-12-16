@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
+import { Toaster } from '@/components/ui/toast';
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
-import Header from "@/app/components/layout/header";
-import Footer from "@/app/components/layout/footer";
+
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -25,13 +25,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      
-
       <body className="min-h-full flex flex-col">
-        <Header/>
-        {children}
-      <Footer/>
-        </body>
+  <Toaster>{children}</Toaster>
+</body>
     </html>
   );
 }
