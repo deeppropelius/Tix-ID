@@ -1,37 +1,45 @@
-import {
-  Carousel,
-  CarouselContent,
-  CarouselItem,
-  CarouselNext,
-  CarouselPrevious,
-} from '@/components/ui/carousel';
+import { cookies } from 'next/headers';
+import { connection } from 'next/server';
+import { getMoviePosterUrl } from '@/lib/movies';
+import { createClient } from '@/utils/supabase/server';
+import BannerSlider from './banner-slider';
 
-const Carouselbanner = () => {
-  return (
-    <div className="mx-auto w-full max-w-6xl px-4 py-4 sm:px-6 sm:py-6">
-      <Carousel className="w-full" opts={{ align: 'start', loop: true }}>
-        <CarouselContent className="-ml-4">
-          <CarouselItem className="basis-full pl-4">
-            <div className="flex h-[20vh] min-h-[160px] items-center justify-center rounded-xl bg-blue-400">
-              <h1 className="text-3xl font-bold text-white">Banner 1</h1>
-            </div>
-          </CarouselItem>
-          <CarouselItem className="basis-full pl-4">
-            <div className="flex h-[20vh] min-h-[160px] items-center justify-center rounded-xl bg-green-400">
-              <h1 className="text-3xl font-bold text-white">Banner 2</h1>
-            </div>
-          </CarouselItem>
-          <CarouselItem className="basis-full pl-4">
-            <div className="flex h-[20vh] min-h-[160px] items-center justify-center rounded-xl bg-purple-400">
-              <h1 className="text-3xl font-bold text-white">Banner 3</h1>
-            </div>
-          </CarouselItem>
-        </CarouselContent>
-        <CarouselPrevious className="left-4 h-10 w-10 rounded-full border-0 bg-white/90 text-gray-700 shadow-md hover:bg-white" />
-        <CarouselNext className="right-4 h-10 w-10 rounded-full border-0 bg-white/90 text-gray-700 shadow-md hover:bg-white" />
-      </Carousel>
-    </div>
-  );
+interface BannerRow {
+  id: string;
+  name: string;
+  banner_path: string | null;
+}
+
+const fallbackBanners = [
+  { id: 'banner-1', name: 'Banner 1', imageUrl: '/images/signin/bg_signin.png' },
+  { id: 'banner-2', name: 'Banner 2', imageUrl: '/images/signup/bg_signup.png' },
+];
+
+const Carouselbanner = async () => {
+  await connection();
+  const cookieStore = await cookies();
+  const supabase = createClient(cookieStore);
+
+  const { data: movies, error } = await supabase
+    .from('movies')
+    .select('id, name, banner_path')
+    .not('banner_path', 'is', null)
+    .order('created_at', { ascending: true });
+
+  if (error) {
+    console.error(error.message);
+  }
+
+  const banners =
+    movies && movies.length > 0
+      ? (movies as BannerRow[]).map((movie) => ({
+          id: movie.id,
+          name: movie.name,
+          imageUrl: getMoviePosterUrl(movie.banner_path),
+        }))
+      : fallbackBanners;
+
+  return <BannerSlider banners={banners} />;
 };
 
 export default Carouselbanner;

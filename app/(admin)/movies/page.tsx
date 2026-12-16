@@ -14,20 +14,31 @@ import {
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { toast } from '@/components/ui/toast';
-import { createMovie } from '@/lib/movies';
+import { createMovie, MOVIE_GENRES, type MovieGenre } from '@/lib/movies';
+
+const formatGenreLabel = (genre: MovieGenre) =>
+	genre
+		.split('_')
+		.map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+		.join(' ');
+
 const Movies = () => {
 	const [movieName, setMovieName] = useState('');
 	const [description, setDescription] = useState('');
 	const [director, setDirector] = useState('');
+	const [selectedGenres, setSelectedGenres] = useState<MovieGenre[]>([]);
 	const [price, setPrice] = useState('');
 	const [rating, setRating] = useState('');
 	const [releaseDate, setReleaseDate] = useState('');
 	const [image, setImage] = useState<File | null>(null);
 	const [previewUrl, setPreviewUrl] = useState<string | null>(null);
+	const [banner, setBanner] = useState<File | null>(null);
+	const [bannerPreviewUrl, setBannerPreviewUrl] = useState<string | null>(null);
 	const [error, setError] = useState('');
 	const [submitting, setSubmitting] = useState(false);
 
 	const fileInputRef = useRef<HTMLInputElement>(null);
+	const bannerInputRef = useRef<HTMLInputElement>(null);
 
 	useEffect(() => {
 		if (!image) {
@@ -42,6 +53,20 @@ const Movies = () => {
 			URL.revokeObjectURL(objectUrl);
 		};
 	}, [image]);
+
+	useEffect(() => {
+		if (!banner) {
+			setBannerPreviewUrl(null);
+			return;
+		}
+
+		const objectUrl = URL.createObjectURL(banner);
+		setBannerPreviewUrl(objectUrl);
+
+		return () => {
+			URL.revokeObjectURL(objectUrl);
+		};
+	}, [banner]);
 
 	const clearError = () => {
 		if (error) setError('');
@@ -117,14 +142,43 @@ const Movies = () => {
 		}
 	};
 
+	const handleBannerChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+		const file = e.target.files?.[0];
+		if (!file) return;
+
+		if (!file.type.startsWith('image/')) {
+			setError('Please select a valid banner image file.');
+			return;
+		}
+
+		setBanner(file);
+		clearError();
+	};
+
+	const handleRemoveBanner = () => {
+		setBanner(null);
+		if (bannerInputRef.current) {
+			bannerInputRef.current.value = '';
+		}
+	};
+
+	const handleGenreToggle = (genre: MovieGenre) => {
+		setSelectedGenres((prev) =>
+			prev.includes(genre) ? prev.filter((g) => g !== genre) : [...prev, genre],
+		);
+		clearError();
+	};
+
 	const handleReset = () => {
 		setMovieName('');
 		setDescription('');
 		setDirector('');
+		setSelectedGenres([]);
 		setPrice('');
 		setRating('');
 		setReleaseDate('');
 		handleRemoveImage();
+		handleRemoveBanner();
 		setError('');
 	};
 
@@ -162,10 +216,12 @@ const Movies = () => {
 				name: movieName,
 				description,
 				director,
+				genre: selectedGenres,
 				price: numericPrice,
 				rating: rating.trim() ? Number(rating) : null,
 				releaseDate,
 				image,
+				banner,
 			});
 
 			toast.add({
@@ -246,6 +302,28 @@ const Movies = () => {
 								/>
 							</div>
 
+							<div className="flex flex-col gap-2">
+								<Label>Genres ({selectedGenres.length} selected)</Label>
+								<div className="flex flex-wrap gap-2">
+									{MOVIE_GENRES.map((genre) => {
+										const isSelected = selectedGenres.includes(genre);
+										return (
+											<button
+												key={genre}
+												type="button"
+												onClick={() => handleGenreToggle(genre)}
+												className={
+													isSelected
+														? 'cursor-pointer rounded-full bg-[#1A2C50] px-3 py-1 text-xs font-medium text-white transition-colors'
+														: 'cursor-pointer rounded-full border border-input bg-background px-3 py-1 text-xs font-medium text-gray-700 transition-colors hover:bg-muted'
+												}>
+												{formatGenreLabel(genre)}
+											</button>
+										);
+									})}
+								</div>
+							</div>
+
 							<div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
 								<div className="flex flex-col gap-1.5">
 									<Label htmlFor="price">Ticket Price *</Label>
@@ -308,6 +386,44 @@ const Movies = () => {
 									<p className="text-xs text-muted-foreground">
 										Selected: {image.name} ({(image.size / 1024).toFixed(1)} KB)
 									</p>
+								)}
+							</div>
+
+							<div className="flex flex-col gap-1.5">
+								<Label htmlFor="banner">Banner Image</Label>
+								<div className="flex items-center gap-2">
+									<Input
+										ref={bannerInputRef}
+										id="banner"
+										type="file"
+										accept="image/*"
+										onChange={handleBannerChange}
+										className="cursor-pointer"
+									/>
+									{banner && (
+										<Button
+											type="button"
+											variant="outline"
+											size="icon"
+											onClick={handleRemoveBanner}
+											aria-label="Remove banner">
+											<Trash2 className="h-4 w-4 text-red-500" />
+										</Button>
+									)}
+								</div>
+								{banner && (
+									<p className="text-xs text-muted-foreground">
+										Selected: {banner.name} ({(banner.size / 1024).toFixed(1)} KB)
+									</p>
+								)}
+								{bannerPreviewUrl && (
+									<div className="mt-1 aspect-[16/5] w-full overflow-hidden rounded-lg border bg-muted">
+										<img
+											src={bannerPreviewUrl}
+											alt="Banner preview"
+											className="h-full w-full object-cover"
+										/>
+									</div>
 								)}
 							</div>
 
