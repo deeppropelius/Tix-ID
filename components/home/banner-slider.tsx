@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import {
+import {    
   Carousel,
   type CarouselApi,
   CarouselContent,
@@ -58,7 +58,7 @@ export default function BannerSlider({ banners }: { banners: BannerSlide[] }) {
         <CarouselContent className="-ml-4">
           {banners.map((banner) => (
             <CarouselItem key={banner.id} className="basis-full pl-4">
-              <div className="relative aspect-[16/6] min-h-[180px] max-h-[380px] w-full overflow-hidden rounded-xl bg-muted shadow-md">
+              <div className="relative aspect-[16/6] min-h-[180px] max-h-[380px] w-full overflow-hidden rounded-xl bg-muted shadow-md dark:border dark:border-[#D4AF37]/25">
                 <img
                   src={banner.imageUrl}
                   alt={banner.name}
@@ -70,8 +70,8 @@ export default function BannerSlider({ banners }: { banners: BannerSlide[] }) {
           ))}
         </CarouselContent>
 
-        <CarouselPrevious className="left-4 h-10 w-10 rounded-full border-0 bg-white/90 text-gray-700 opacity-0 shadow-md transition-all duration-200 group-hover:opacity-100 hover:scale-105 hover:bg-white" />
-        <CarouselNext className="right-4 h-10 w-10 rounded-full border-0 bg-white/90 text-gray-700 opacity-0 shadow-md transition-all duration-200 group-hover:opacity-100 hover:scale-105 hover:bg-white" />
+        <CarouselPrevious className="left-4 h-10 w-10 rounded-full border-0 bg-white/90 text-gray-700 opacity-0 shadow-md transition-all duration-200 group-hover:opacity-100 hover:scale-105 hover:bg-white dark:border dark:border-[#D4AF37]/40 dark:bg-[#141419]/90 dark:text-[#F5D061] dark:hover:bg-[#1E1E27]" />
+        <CarouselNext className="right-4 h-10 w-10 rounded-full border-0 bg-white/90 text-gray-700 opacity-0 shadow-md transition-all duration-200 group-hover:opacity-100 hover:scale-105 hover:bg-white dark:border dark:border-[#D4AF37]/40 dark:bg-[#141419]/90 dark:text-[#F5D061] dark:hover:bg-[#1E1E27]" />
 
         {banners.length > 1 && (
           <div className="absolute bottom-3 left-1/2 flex -translate-x-1/2 items-center gap-1.5">
@@ -83,7 +83,9 @@ export default function BannerSlider({ banners }: { banners: BannerSlide[] }) {
                 onClick={() => api?.scrollTo(index)}
                 className={cn(
                   'h-2 cursor-pointer rounded-full transition-all duration-300',
-                  current === index ? 'w-6 bg-white' : 'w-2 bg-white/50 hover:bg-white/80',
+                  current === index
+                    ? 'w-6 bg-white dark:bg-[#D4AF37]'
+                    : 'w-2 bg-white/50 hover:bg-white/80 dark:bg-[#D4AF37]/40 dark:hover:bg-[#D4AF37]/80',
                 )}
               />
             ))}

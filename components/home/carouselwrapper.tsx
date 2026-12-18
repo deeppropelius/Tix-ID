@@ -7,7 +7,7 @@ import {
   CarouselNext,
   CarouselPrevious,
 } from '@/components/ui/carousel';
-import { getMoviePosterUrl } from '@/lib/movies';
+import { getMoviePosterUrl } from '@/lib/addmovies';
 import { createClient } from '@/utils/supabase/server';
 import Cardwrapper from './cardwrapper';
 
@@ -83,8 +83,8 @@ const Carouselwrapper = async () => {
             </CarouselItem>
           ))}
         </CarouselContent>
-        <CarouselPrevious className="left-6 h-10 w-10 rounded-full border-0 bg-white/90 text-gray-700 shadow-md hover:bg-white sm:-left-12 sm:h-11 sm:w-11 sm:bg-white" />
-        <CarouselNext className="right-6 h-10 w-10 rounded-full border-0 bg-white/90 text-gray-700 shadow-md hover:bg-white sm:-right-12 sm:h-11 sm:w-11 sm:bg-white" />
+        <CarouselPrevious className="left-6 h-10 w-10 rounded-full border-0 bg-white/90 text-gray-700 shadow-md hover:bg-white sm:-left-12 sm:h-11 sm:w-11 sm:bg-white dark:border dark:border-[#D4AF37]/40 dark:bg-[#141419] dark:text-[#F5D061] dark:hover:bg-[#1E1E27]" />
+        <CarouselNext className="right-6 h-10 w-10 rounded-full border-0 bg-white/90 text-gray-700 shadow-md hover:bg-white sm:-right-12 sm:h-11 sm:w-11 sm:bg-white dark:border dark:border-[#D4AF37]/40 dark:bg-[#141419] dark:text-[#F5D061] dark:hover:bg-[#1E1E27]" />
       </Carousel>
     </div>
   );

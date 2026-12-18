@@ -85,7 +85,7 @@ router.refresh();
 
 	return (
 		<div className="flex flex-col">
-				<h1 className="mb-8 text-2xl font-bold text-gray-900 animate-in fade-in slide-in-from-bottom-1 duration-300 fill-mode-both md:text-[28px]">
+				<h1 className="mb-8 text-2xl font-bold text-gray-900 animate-in fade-in slide-in-from-bottom-1 duration-300 fill-mode-both md:text-[28px] dark:text-[#F5D061]">
 					Sign In to TIX ID
 				</h1>
 
@@ -96,7 +96,7 @@ router.refresh();
 							htmlFor="signin-email"
 							className={cn(
 								'text-xs font-medium tracking-wide uppercase',
-								hasError ? 'text-red-500' : 'text-gray-700'
+								hasError ? 'text-red-500' : 'text-gray-700 dark:text-[#A69F8E]'
 							)}>
 							EMAIL
 						</label>
@@ -105,7 +105,7 @@ router.refresh();
 								'flex items-center border-b pb-2 transition-colors',
 								hasError
 									? 'border-red-400'
-									: 'border-gray-300 focus-within:border-[#1A2C50]'
+									: 'border-gray-300 focus-within:border-[#1A2C50] dark:border-[#D4AF37]/30 dark:focus-within:border-[#D4AF37]'
 							)}>
 							<input
 								id="signin-email"
@@ -117,7 +117,7 @@ router.refresh();
 									'w-full bg-transparent text-sm outline-none',
 									hasError
 										? 'text-red-500 placeholder:text-red-400'
-										: 'text-gray-900 placeholder:text-gray-400'
+										: 'text-gray-900 placeholder:text-gray-400 dark:text-[#F5F3EE] dark:placeholder:text-[#A69F8E]/60'
 								)}
 							/>
 						</div>
@@ -129,7 +129,7 @@ router.refresh();
 							htmlFor="signin-phone"
 							className={cn(
 								'text-xs font-medium tracking-wide uppercase',
-								hasError ? 'text-red-500' : 'text-gray-700'
+								hasError ? 'text-red-500' : 'text-gray-700 dark:text-[#A69F8E]'
 							)}>
 							PHONE NUMBER
 						</label>
@@ -138,12 +138,12 @@ router.refresh();
 								'flex items-center border-b pb-2 transition-colors',
 								hasError
 									? 'border-red-400'
-									: 'border-gray-300 focus-within:border-[#1A2C50]'
+									: 'border-gray-300 focus-within:border-[#1A2C50] dark:border-[#D4AF37]/30 dark:focus-within:border-[#D4AF37]'
 							)}>
 							<span
 								className={cn(
 									'pr-3 text-sm',
-									hasError ? 'text-red-400' : 'text-gray-400'
+									hasError ? 'text-red-400' : 'text-gray-400 dark:text-[#D4AF37]'
 								)}>
 								+91
 							</span>
@@ -151,7 +151,7 @@ router.refresh();
 								aria-hidden="true"
 								className={cn(
 									'mr-3 h-4 w-px',
-									hasError ? 'bg-red-300' : 'bg-gray-300'
+									hasError ? 'bg-red-300' : 'bg-gray-300 dark:bg-[#D4AF37]/30'
 								)}
 							/>
 							<input
@@ -165,7 +165,7 @@ router.refresh();
 									'w-full bg-transparent text-sm outline-none',
 									hasError
 										? 'text-red-500 placeholder:text-red-400'
-										: 'text-gray-900 placeholder:text-gray-400'
+										: 'text-gray-900 placeholder:text-gray-400 dark:text-[#F5F3EE] dark:placeholder:text-[#A69F8E]/60'
 								)}
 							/>
 						</div>
@@ -177,7 +177,7 @@ router.refresh();
 							htmlFor="signin-password"
 							className={cn(
 								'text-xs font-medium tracking-wide uppercase',
-								hasError ? 'text-red-500' : 'text-gray-700'
+								hasError ? 'text-red-500' : 'text-gray-700 dark:text-[#A69F8E]'
 							)}>
 							PASSWORD
 						</label>
@@ -186,7 +186,7 @@ router.refresh();
 								'flex items-center border-b pb-2 transition-colors',
 								hasError
 									? 'border-red-400'
-									: 'border-gray-300 focus-within:border-[#1A2C50]'
+									: 'border-gray-300 focus-within:border-[#1A2C50] dark:border-[#D4AF37]/30 dark:focus-within:border-[#D4AF37]'
 							)}>
 							<input
 								id="signin-password"
@@ -198,7 +198,7 @@ router.refresh();
 									'w-full bg-transparent text-sm outline-none',
 									hasError
 										? 'text-red-500 placeholder:text-red-400'
-										: 'text-gray-900 placeholder:text-gray-400'
+										: 'text-gray-900 placeholder:text-gray-400 dark:text-[#F5F3EE] dark:placeholder:text-[#A69F8E]/60'
 								)}
 							/>
 							<button
@@ -231,20 +231,20 @@ router.refresh();
 							className={cn(
 								'w-full rounded-md py-3 text-sm font-semibold transition-all duration-150 active:scale-[0.98]',
 								hasError || loading
-									? 'cursor-not-allowed bg-slate-200 text-slate-400 active:scale-100'
-									: 'cursor-pointer bg-[#1A2C50] text-white hover:bg-[#14223E]'
+									? 'cursor-not-allowed bg-slate-200 text-slate-400 active:scale-100 dark:bg-[#1E1E27] dark:text-[#A69F8E]'
+									: 'cursor-pointer bg-[#1A2C50] text-white hover:bg-[#14223E] dark:bg-[#D4AF37] dark:text-[#0B0B0E] dark:hover:bg-[#E5C158]'
 							)}>
 							{loading ? 'Signing In...' : 'Sign In'}
 						</button>
 
-						<p className="text-center text-[11px] text-gray-500">
+						<p className="text-center text-[11px] text-gray-500 dark:text-[#A69F8E]">
 							Don&apos;t have an account?
 						</p>
 
 						<Link
 							href="/signup"
 							className={cn(
-								'w-full rounded-md border border-gray-300 py-3 text-center text-sm font-semibold text-[#1A2C50] transition-all duration-150 hover:bg-gray-50 active:scale-[0.98]',
+								'w-full rounded-md border border-gray-300 py-3 text-center text-sm font-semibold text-[#1A2C50] transition-all duration-150 hover:bg-gray-50 active:scale-[0.98] dark:border-[#D4AF37]/40 dark:text-[#F5D061] dark:hover:bg-[#1E1E27]',
 							)}>
 							Sign Up
 						</Link>
