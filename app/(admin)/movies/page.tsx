@@ -14,7 +14,7 @@ import {
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { toast } from '@/components/ui/toast';
-import { createMovie, MOVIE_GENRES, type MovieGenre } from '@/lib/movies';
+import { createMovie, MOVIE_GENRES, type MovieGenre } from '@/lib/addmovies';
 
 const formatGenreLabel = (genre: MovieGenre) =>
 	genre
@@ -246,7 +246,7 @@ const Movies = () => {
 	return (
 		<div className="mx-auto w-full max-w-5xl px-4 py-8 sm:px-6 lg:px-8">
 			<div className="mb-6 flex flex-col gap-1">
-				<h1 className="text-2xl font-bold text-[#1A2C50]">Manage Movies</h1>
+				<h1 className="text-2xl font-bold text-[#1A2C50] dark:text-[#F5D061]">Manage Movies</h1>
 				<p className="text-sm text-muted-foreground">
 					Add a new movie entry matching the{' '}
 					<code className="text-xs">public.movies</code> schema.
@@ -314,8 +314,8 @@ const Movies = () => {
 												onClick={() => handleGenreToggle(genre)}
 												className={
 													isSelected
-														? 'cursor-pointer rounded-full bg-[#1A2C50] px-3 py-1 text-xs font-medium text-white transition-colors'
-														: 'cursor-pointer rounded-full border border-input bg-background px-3 py-1 text-xs font-medium text-gray-700 transition-colors hover:bg-muted'
+														? 'cursor-pointer rounded-full bg-[#1A2C50] px-3 py-1 text-xs font-medium text-white transition-colors dark:bg-[#D4AF37] dark:text-[#0B0B0E]'
+														: 'cursor-pointer rounded-full border border-input bg-background px-3 py-1 text-xs font-medium text-gray-700 transition-colors hover:bg-muted dark:text-[#E5DFD0]'
 												}>
 												{formatGenreLabel(genre)}
 											</button>
@@ -437,7 +437,7 @@ const Movies = () => {
 								<Button
 									type="submit"
 									disabled={submitting}
-									className="bg-[#1A2C50] text-white hover:bg-[#14223E]">
+									className="bg-[#1A2C50] text-white hover:bg-[#14223E] dark:bg-[#D4AF37] dark:text-[#0B0B0E] dark:hover:bg-[#E5C158]">
 									{submitting ? 'Saving...' : 'Add Movie'}
 								</Button>
 								<Button

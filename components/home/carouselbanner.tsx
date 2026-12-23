@@ -1,6 +1,6 @@
 import { cookies } from 'next/headers';
 import { connection } from 'next/server';
-import { getMoviePosterUrl } from '@/lib/movies';
+import { getMoviePosterUrl } from '@/lib/addmovies';
 import { createClient } from '@/utils/supabase/server';
 import BannerSlider from './banner-slider';
 
